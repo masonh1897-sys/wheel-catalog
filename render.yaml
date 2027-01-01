@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: wheel-catalog
+    buildCommand: "" # plain files, nothing to build
+    staticPublishPath: .

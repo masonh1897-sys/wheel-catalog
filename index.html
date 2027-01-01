@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wheel catalog</title>
+<meta name="claude:search" content="A car wheel catalog website with sample products. Filter wheels by diameter, bolt pattern, finish and price, open one for its specifications, and build a quote list to copy. Red opening screen with a large drawn alloy wheel, then a product grid. Also: rim shop, alloy wheels store, product catalogue.">
+<meta name="description" content="Browse car wheels by diameter, bolt pattern and finish.">
+<!-- Test site: keeps search engines away. Delete this line when you go live. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <a class="brand" href="#top">Wheel catalog</a>
+  <nav><a href="#catalog">Wheels</a><a href="#fit">Fitment</a><a href="#quote">Quote list <b id="n">0</b></a></nav>
+</header>
+<main>
+<section class="hero band" id="top">
+  <div>
+    <h1>Find wheels that fit your car</h1>
+    <p>Start with the diameter, then narrow by bolt pattern and finish.</p>
+    <div class="dia" id="dia" role="group" aria-label="Wheel diameter in inches"></div>
+  </div>
+  <div class="big" id="big" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="catalog">
+  <h2>Wheels</h2>
+  <form id="filters">
+    <label>Search<input id="q" type="search" placeholder="Name or type" autocomplete="off"></label>
+    <label>Diameter<select id="size"></select></label>
+    <label>Bolt pattern<select id="bolt"></select></label>
+    <label>Finish<select id="finish"></select></label>
+    <label>Sort by<select id="sort"><option value="">Featured</option><option value="price">Price, low to high</option><option value="-price">Price, high to low</option><option value="kg">Lightest first</option></select></label>
+  </form>
+  <p class="count"><span id="count" role="status"></span> <button id="clear" class="link" type="button">Clear filters</button></p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Sample products for testing. Names, prices and specifications are made up.</p>
+</section>
+
+<section class="band fit" id="fit">
+  <h2>Three numbers to check before you order</h2>
+  <div class="three">
+    <article>
+      <svg viewBox="0 0 220 150" role="img" aria-label="Five bolt holes on a circle, with the circle's diameter marked"><circle cx="110" cy="75" r="66" class="metal"/><circle cx="110" cy="75" r="42" class="dash"/><circle cx="110" cy="75" r="15" class="hole"/><g id="five"></g><path d="M68 75H152" class="mark"/><circle cx="68" cy="75" r="4" class="dot"/><circle cx="152" cy="75" r="4" class="dot"/></svg>
+      <h3>Bolt pattern</h3><p>5x112 means five bolts on a circle 112 mm across. Both numbers must match your hub exactly.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 220 150" role="img" aria-label="The centre hole of a wheel, with its diameter marked"><circle cx="110" cy="75" r="66" class="metal"/><circle cx="110" cy="75" r="34" class="hole"/><path d="M76 75H144" class="mark"/><circle cx="76" cy="75" r="4" class="dot"/><circle cx="144" cy="75" r="4" class="dot"/></svg>
+      <h3>Centre bore</h3><p>The hole in the middle must be at least as wide as your hub. If it is wider, a hub ring fills the gap.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 220 150" role="img" aria-label="A wheel in cross-section, with the distance from its centreline to the mounting face marked"><path d="M30 12h12l8 12h120l8-12h12v14h-10l-8 12H48l-8-12H30zM30 138h12l8-12h120l8 12h12v-14h-10l-8-12H48l-8 12H30z" class="metal"/><path d="M146 38h14v74h-14z" class="metal"/><path d="M110 4V146" class="dash"/><path d="M110 75H146" class="mark"/><circle cx="110" cy="75" r="4" class="dot"/><circle cx="146" cy="75" r="4" class="dot"/></svg>
+      <h3>Offset</h3><p>The distance in mm from the wheel's centreline to its mounting face. A lower number pushes the wheel outward.</p>
+    </article>
+  </div>
+  <p>Your car's handbook or a tyre shop can confirm all three.</p>
+</section>
+
+<section class="band" id="quote">
+  <h2>Quote list</h2>
+  <div id="list"></div>
+</section>
+</main>
+<footer class="band"><p>Wheel catalog test site</p><p>Sample contact: sales@example.com, 555-0142</p></footer>
+<dialog id="dlg" aria-labelledby="dname"></dialog>
+<script src="wheels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
